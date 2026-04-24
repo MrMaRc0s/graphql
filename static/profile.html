@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zone01 Student Profile - View your progress, projects, and statistics">
+    <title>My Profile - Zone01</title>
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <div id="loadingState" class="profile-loading">
+        <div class="spinner"></div>
+        <p>Loading your profile...</p>
+    </div>
+
+    <div id="errorMessage" class="alert alert-error hidden" style="margin: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;"></div>
+
+    <div id="profileContent" class="profile-container hidden">
+        
+        <header class="profile-header">
+            <div class="profile-user-info">
+                <div class="profile-avatar" id="userAvatar">U</div>
+                <div class="profile-details">
+                    <h2 id="userName">Loading...</h2>
+                    <p class="profile-email" id="userEmail">Loading...</p>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn btn-secondary" onclick="location.reload()">
+                    Refresh
+                </button>
+                <button class="btn btn-secondary" onclick="profileController.logout()">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total XP</div>
+                <div class="stat-value" id="totalXP">0</div>
+                <div class="stat-description">Experience points earned</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Audit Ratio</div>
+                <div class="stat-value" id="auditRatio">0.00</div>
+                <div class="stat-description">Audits done vs received</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Projects Completed</div>
+                <div class="stat-value" id="projectsCompleted">0</div>
+                <div class="stat-description">Successfully finished projects</div>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <div class="section-header">
+                <h3 class="section-title">Recent Projects</h3>
+            </div>
+            <div id="projectsList" class="projects-list">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+
+        <br>
+        
+        <section class="profile-section">
+            <div class="section-header">
+                <h3 class="section-title">Statistics & Graphs</h3>
+                <p class="text-muted" style="font-size: 0.9rem;">Visual representation of your progress</p>
+            </div>
+
+            <div class="graph-container mb-3">
+                <div id="xpProgressionChart">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="graphs-grid">
+                <div class="graph-container">
+                    <div id="projectXPChart">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graph-container">
+                    <div id="auditRatioChart">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer style="text-align: center; padding: 2rem; color: var(--text-muted);">
+            <p>Zone01 GraphQL Profile Project</p>
+            <p style="font-size: 0.9rem;">Built with vanilla JavaScript and pure SVG</p>
+        </footer>
+    </div>
+
+    <script type="module" src="src/controllers/profile_controller.js"></script>
+</body>
+</html>
+
