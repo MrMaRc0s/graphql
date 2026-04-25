@@ -2,6 +2,10 @@
 
 A lightweight front-end project that authenticates against the Zone01 platform and displays a student profile with key progress statistics and SVG-based graphs.
 
+### Enjoy the app online
+
+- [graphql](https://mrmarc0s.github.io/graphql/)
+
 ## What This Project Does
 
 - Authenticates users with their Zone01 credentials
