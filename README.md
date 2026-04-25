@@ -54,15 +54,15 @@ Current defaults:
 
 ```text
 static/
-  index.html                     # Login page
-  profile.html                   # Profile dashboard page
   css/                           # Styling
   src/
     controllers/                 # Page-level logic
     services/                    # Auth, GraphQL, graph rendering
     config/                      # API URLs and localStorage keys
     utils/                       # UI and formatting helpers
+index.html                       # Login page
 Makefile                         # Local development command
+profile.html                     # Profile dashboard page
 ```
 
 ## Notes
