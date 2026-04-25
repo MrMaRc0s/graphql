@@ -59,7 +59,7 @@ class ProfileController {
 
         if (this.userData.firstName && this.userData.lastName) {
             name.innerHTML = `${this.userData.firstName} ${this.userData.lastName}
-                <span style="color: #00d4ff"> (${this.userData.login})</span>`;
+                <span class="user-login"> (${this.userData.login})</span>`;
         } else {
             name.textContent = this.userData.login;
         }       

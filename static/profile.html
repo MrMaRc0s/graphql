@@ -1,116 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Zone01 Student Profile - View your progress, projects, and statistics">
-    <title>My Profile - Zone01</title>
-    
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/profile.css">
-</head>
-<body>
-    <div id="loadingState" class="profile-loading">
-        <div class="spinner"></div>
-        <p>Loading your profile...</p>
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QUEST LOG — PLAYER PROFILE</title>
+    <link rel="stylesheet" href="css/retro.css" />
+  </head>
+  <body class="retro-body crt">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="page-wrap">
+      <p class="subtag" style="text-align: center; color: var(--retro-cyan)">▶ SESSION ACTIVE — SCHOOL MAINFRAME</p>
 
-    <div id="errorMessage" class="alert alert-error hidden" style="margin: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;"></div>
+      <div id="loadingState" class="arcade-cabinet" style="min-height: 6rem" aria-live="polite" aria-busy="true">
+        <p>LOADING SAVE DATA</p>
+        <p class="text-muted" style="font-size: 1.1rem; margin-top: 0.5rem">Reading XP transactions…</p>
+      </div>
 
-    <div id="profileContent" class="profile-container hidden">
-        
-        <header class="profile-header">
-            <div class="profile-user-info">
-                <div class="profile-avatar" id="userAvatar">U</div>
-                <div class="profile-details">
-                    <h2 id="userName">Loading...</h2>
-                    <p class="profile-email" id="userEmail">Loading...</p>
-                </div>
+      <div id="errorMessage" class="error-arcade error-global hidden" role="alert" aria-live="assertive"></div>
+
+      <div id="profileContent" class="hidden" role="main">
+        <header class="profile-hero">
+          <div class="player-identity">
+            <div id="userAvatar" aria-hidden="true">?</div>
+            <div>
+              <div id="userName">—</div>
+              <div id="userEmail">—</div>
             </div>
-            <div class="profile-actions">
-                <button class="btn btn-secondary" onclick="location.reload()">
-                    Refresh
-                </button>
-                <button class="btn btn-secondary" onclick="profileController.logout()">
-                    Logout
-                </button>
-            </div>
+          </div>
+          <div>
+            <button type="button" id="logoutBtn" class="btn-logout" title="Log out" onclick="if (window.profileController) window.profileController.logout()">EXIT GAME</button>
+          </div>
         </header>
 
-        <section class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-label">Total XP</div>
-                <div class="stat-value" id="totalXP">0</div>
-                <div class="stat-description">Experience points earned</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-label">Audit Ratio</div>
-                <div class="stat-value" id="auditRatio">0.00</div>
-                <div class="stat-description">Audits done vs received</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-label">Projects Completed</div>
-                <div class="stat-value" id="projectsCompleted">0</div>
-                <div class="stat-description">Successfully finished projects</div>
-            </div>
+        <h2>■ PLAYER STATS</h2>
+        <section class="stats-arcade" aria-label="Key statistics">
+          <div class="stat-brick">
+            <span class="stat-label">SCORE (XP)</span>
+            <b id="totalXP">0</b>
+          </div>
+          <div class="stat-brick">
+            <span class="stat-label">AUDIT RATIO</span>
+            <b id="auditRatio">0.00</b>
+          </div>
+          <div class="stat-brick">
+            <span class="stat-label">PROJECTS CLEARED</span>
+            <b id="projectsCompleted">0</b>
+          </div>
         </section>
 
-        <section class="profile-section">
-            <div class="section-header">
-                <h3 class="section-title">Recent Projects</h3>
-            </div>
-            <div id="projectsList" class="projects-list">
-                <div class="loading">
-                    <div class="spinner"></div>
-                </div>
-            </div>
-        </section>
+        <div class="panel" style="padding-top: 0.75rem">
+          <h2>■ LATEST QUESTS</h2>
+          <p class="tagline" style="font-size: 0.9rem; margin: 0 0 0.5rem; letter-spacing: 0.08em">Your recent project runs (up to 10)</p>
+          <div class="projects-scroll" id="projectsList">
+            <p>Loading…</p>
+          </div>
+        </div>
 
-        <br>
-        
-        <section class="profile-section">
-            <div class="section-header">
-                <h3 class="section-title">Statistics & Graphs</h3>
-                <p class="text-muted" style="font-size: 0.9rem;">Visual representation of your progress</p>
-            </div>
-
-            <div class="graph-container mb-3">
-                <div id="xpProgressionChart">
-                    <div class="loading">
-                        <div class="spinner"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="graphs-grid">
-                <div class="graph-container">
-                    <div id="projectXPChart">
-                        <div class="loading">
-                            <div class="spinner"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="graph-container">
-                    <div id="auditRatioChart">
-                        <div class="loading">
-                            <div class="spinner"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <footer style="text-align: center; padding: 2rem; color: var(--text-muted);">
-            <p>Zone01 GraphQL Profile Project</p>
-            <p style="font-size: 0.9rem;">Built with vanilla JavaScript and pure SVG</p>
-        </footer>
+        <div class="panel charts-section">
+          <span class="panel-legend">■ CHARTS — MACHINES B &amp; C</span>
+          <h2>■ DATA VIS</h2>
+          <div class="chart-booth">
+            <h3>PROGRESSION A</h3>
+            <div id="xpProgressionChart" style="min-height: 2rem" aria-label="XP progression over time"></div>
+          </div>
+          <div class="chart-booth">
+            <h3>PROGRESSION B</h3>
+            <div id="projectXPChart" style="min-height: 2rem" aria-label="Top projects by XP"></div>
+          </div>
+          <div class="chart-booth" style="max-width: 28rem; margin: 0 auto; width: 100%">
+            <h3>AUDIT STATS</h3>
+            <div id="auditRatioChart" style="min-height: 2rem" aria-label="Audit ratio pie chart"></div>
+          </div>
+        </div>
+      </div>
     </div>
-
     <script type="module" src="src/controllers/profile_controller.js"></script>
-</body>
+  </body>
 </html>
-

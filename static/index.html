@@ -1,67 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Zone01 Profile - Login to view your student profile">
-    <title>Login - Zone01 Profile</title>
-    
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/login.css">
-</head>
-<body>
-    <div class="login-container">
-        <div class="login-box">
-            <div class="login-content">
-                <div class="login-header">
-                    <div class="login-logo">Z01</div>
-                    <h1 class="login-title">Welcome Back</h1>
-                    <p class="login-subtitle">Sign in to view your Zone01 profile</p>
-                </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PLAYER 1 — ZONE01</title>
+    <link rel="stylesheet" href="css/retro.css" />
+  </head>
+  <body class="retro-body crt">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="page-wrap">
+      <header class="retro-header">
+        <p class="subtag" style="color: var(--retro-magenta); margin: 0">◆ 1-PLAYER ARCADE NET ◆</p>
+        <h1>ZONE 01</h1>
+        <p class="tagline">Insert credentials to continue</p>
+      </header>
 
-                <div id="errorMessage" class="alert alert-error hidden"></div>
+      <div class="arcade-cabinet" role="main">
+        <h2 class="arcade-title" style="text-align: center; margin: 0 0 0.5rem; font-size: 0.65rem">
+          CREDIT(S) 00 — HIGH SCORE PENDING
+        </h2>
+        <form id="loginForm" class="arcade-form" autocomplete="on" novalidate>
+          <label for="identifier">Player ID / Email</label>
+          <input
+            id="identifier"
+            name="username"
+            type="text"
+            inputmode="email"
+            autocapitalize="off"
+            autocomplete="username"
+            required
+            spellcheck="false"
+            placeholder="PLAYER@ZONE"
+          />
 
-                <form id="loginForm" class="login-form">
-                    <div class="form-group">
-                        <label for="identifier">Username or Email</label>
-                        <input 
-                            type="text" 
-                            id="identifier" 
-                            name="identifier" 
-                            placeholder="Enter your username or email"
-                            required
-                            autocomplete="username"
-                        >
-                    </div>
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="••••••••"
+          />
 
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input 
-                            type="password" 
-                            id="password" 
-                            name="password" 
-                            placeholder="Enter your password"
-                            required
-                            autocomplete="current-password"
-                        >
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" id="loginBtn">
-                        Sign In
-                    </button>
-                </form>
-
-                <div class="login-footer">
-                    <p class="login-help">
-                        Use your Zone01 credentials to login.<br>
-                        Need help? Visit <a href="https://platform.zone01.gr" target="_blank">platform.zone01.gr</a>
-                    </p>
-                </div>
-            </div>
-        </div>
+          <button type="submit" id="loginBtn" class="btn-coin" aria-label="Log in and start">▶ START / LOGIN</button>
+          <p id="errorMessage" class="error-arcade hidden" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
-
     <script type="module" src="src/controllers/auth_controller.js"></script>
-</body>
+  </body>
 </html>
-

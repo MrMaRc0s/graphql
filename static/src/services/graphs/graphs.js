@@ -4,7 +4,7 @@ export class Graphs {
     renderXPProgressionChart(containerId, transactions) {
         const container = document.getElementById(containerId);
         if (!container || !transactions || transactions.length === 0) {
-            container.innerHTML = '<p>No XP data available.</p>';
+            container.innerHTML = '<p class="no-data">No XP data available.</p>';
             return;
         }
 
@@ -34,16 +34,16 @@ export class Graphs {
 
         let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" class="xp-chart">`;
 
-        svg += `<rect width="${width}" height="${height}" fill="#1a1a2e" rx="8"/>`;
+        svg += `<rect width="${width}" height="${height}" fill="#0c0518" rx="8"/>`;
         
         const gridLines = 5;
         for (let i = 0; i <= gridLines; i++) {
             const y = padding + (graphHeight / gridLines) * i;
             svg += `<line x1="${padding}" y1="${y}" x2="${width - padding}" y2="${y}" 
-                    stroke="#2a2a3e" stroke-width="1" stroke-dasharray="5, 5"/>`;
+                    stroke="#1e0f2e" stroke-width="1" stroke-dasharray="5, 5"/>`;
             
             const value = Math.round(maxXP * (1 - i / gridLines));
-            svg += `<text x="${padding - 10}" y="${y + 5}" fill="#8b8b9e" 
+            svg += `<text x="${padding - 10}" y="${y + 5}" fill="#5a7a6c" 
                     text-anchor="end" font-size="12">${format.formatNumber(value)}</text>`;
         };
 
@@ -51,7 +51,7 @@ export class Graphs {
         for (let i = 0; i <= dateLabels; i++) {
             const date = new Date(minDate.getTime() + (dateRange / dateLabels) * i);
             const x = padding + (graphWidth / dateLabels) * i;
-            svg += `<text x="${x}" y="${height - padding + 30}" fill="#8b8b9e"
+            svg += `<text x="${x}" y="${height - padding + 30}" fill="#5a7a6c"
                     text-anchor="middle" font-size="12">${date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric'})}</text>`;
         };
 
@@ -64,15 +64,15 @@ export class Graphs {
 
         svg += `<defs>
             <linearGradient id="xpGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.8" />
-                <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.1" />
+                <stop offset="0%" style="stop-color:#00fff7;stop-opacity:0.8" />
+                <stop offset="100%" style="stop-color:#00fff7;stop-opacity:0.1" />
             </linearGradient>
         </defs>`;
 
         let areaPath = pathData + `L ${width - padding},${height - padding} L ${padding},${height - padding} Z`;
         svg += `<path d="${areaPath}" fill="url(#xpGradient)" stroke="none" opacity="0.3"/>`;
 
-        svg += `<path d="${pathData}" fill="none" stroke="#00d4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+        svg += `<path d="${pathData}" fill="none" stroke="#00fff7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 
         data.forEach((point) => {
             const x = padding + ((point.date - minDate) / dateRange) * graphWidth;
@@ -84,7 +84,7 @@ export class Graphs {
                     </circle>`;
         });
 
-        svg += `<text x="${width / 2}" y="30" fill="#ffffff" text-anchor="middle" 
+        svg += `<text x="${width / 2}" y="30" fill="#e0ffe8" text-anchor="middle" 
         font-size="20" font-weight="bold">XP Progression Over Time</text>`;
 
         svg += '</svg>';
@@ -124,20 +124,20 @@ export class Graphs {
 
         let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" class="project-chart">`;
 
-        svg += `<rect width="${width}" height="${height}" fill="#1a1a2e" rx="8"/>`;
+        svg += `<rect width="${width}" height="${height}" fill="#0c0518" rx="8"/>`;
 
         const gridLines = 5;
         for (let i = 0; i <= gridLines; i++) {
             const y = padding + (graphHeight / gridLines) * i;
             svg += `<line x1="${padding}" y1="${y}" x2="${width - padding}" y2="${y}" 
-                    stroke="#2a2a3e" stroke-width="1" stroke-dasharray="5, 5"/>`;
+                    stroke="#1e0f2e" stroke-width="1" stroke-dasharray="5, 5"/>`;
             
             const value = Math.round(maxXP * (1 - i / gridLines));
-            svg += `<text x="${padding - 10}" y="${y + 5}" fill="#8b8b9e" 
+            svg += `<text x="${padding - 10}" y="${y + 5}" fill="#5a7a6c" 
                     text-anchor="end" font-size="12">${format.formatNumber(value)}</text>`;
         };
 
-        const colors = ['#00d4ff', '#ffaa00', '#ff6f61', '#6a5acd', '#20b2aa', '#ff6347', '#3cb371', '#ffa500', '#9370db', '#40e0d0'];
+        const colors = ['#00fff7', '#ffee00', '#b4ff39', '#ff2eea', '#00ff88', '#ff6b4a', '#7afcff', '#ffa500', '#9d4edd', '#f72585'];
         topData.forEach((project, index) => {
             const barHeight = (project.xp / maxXP) * graphHeight;
             const x = padding + index * (barWidth + barPadding) + barPadding / 2;
@@ -155,17 +155,17 @@ export class Graphs {
                         <title>${project.name}: ${format.formatNumber(project.xp)} XP</title>
                     </rect>`;
 
-            svg += `<text x="${x + barWidth / 2}" y="${y - 10}" fill="#ffffff" text-anchor="middle" font-size="12">${format.formatNumber(project.xp)}</text>`;
+            svg += `<text x="${x + barWidth / 2}" y="${y - 10}" fill="#e0ffe8" text-anchor="middle" font-size="12">${format.formatNumber(project.xp)}</text>`;
 
             const textY = height - padding + 35;
             const textX = x + barWidth / 2;
             const projectName = project.name.length > 15 ? project.name.slice(0, 12) + '...' : project.name;
-            svg += `<text x="${textX}" y="${textY}" fill="#8b8b9e" 
+            svg += `<text x="${textX}" y="${textY}" fill="#5a7a6c" 
                     text-anchor="middle" font-size="11"
                     transform="rotate(-35, ${textX}, ${textY})">${projectName}</text>`;
         });
 
-        svg += `<text x="${width / 2}" y="30" fill="#ffffff" text-anchor="middle" 
+        svg += `<text x="${width / 2}" y="30" fill="#e0ffe8" text-anchor="middle" 
         font-size="20" font-weight="bold">Top ${limit} Projects by XP</text>`;
 
         svg += '</svg>';
@@ -186,13 +186,13 @@ export class Graphs {
 
         let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" class="audit-chart">`;
 
-        svg += `<rect width="${width}" height="${height}" fill="#1a1a2e" rx="8"/>`;
+        svg += `<rect width="${width}" height="${height}" fill="#0c0518" rx="8"/>`;
 
         const total = totalUp + totalDown;
         const percentageUp = totalUp > 0 ? totalUp / total : 0.5;
 
-        const colorUp = '#00ff88';
-        const colorDown = '#ff00ff';
+        const colorUp = '#b4ff39';
+        const colorDown = '#ff2eea';
 
         svg += `<defs>
             <linearGradient id="colorUp" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -211,19 +211,19 @@ export class Graphs {
         svg += this.createPieSlice(centerX, centerY, radius, 0, percentageUp * 360, "url(#colorUp)", titleUp);
         svg += this.createPieSlice(centerX, centerY, radius, percentageUp * 360, 360, "url(#colorDown)", titleDown);
 
-        svg += `<circle cx="${centerX}" cy="${centerY}" r="${radius * 0.6}" fill="#1a1a2e"/>`;
-        svg += `<text x="${centerX}" y="${centerY - 10}" fill="#ffffff" text-anchor="middle" 
+        svg += `<circle cx="${centerX}" cy="${centerY}" r="${radius * 0.6}" fill="#0c0518"/>`;
+        svg += `<text x="${centerX}" y="${centerY - 10}" fill="#e0ffe8" text-anchor="middle" 
                 font-size="36" font-weight="bold">${auditRatio.toFixed(1)}</text>`;
-        svg += `<text x="${centerX}" y="${centerY + 20}" fill="#8b8b9e" text-anchor="middle" 
+        svg += `<text x="${centerX}" y="${centerY + 20}" fill="#5a7a6c" text-anchor="middle" 
                 font-size="16">Audit Ratio</text>`;
 
         svg += `<circle cx="80" cy="50" r="8" fill="${colorUp}"/>`;
-        svg += `<text x="95" y="55" fill="#ffffff" font-size="14">Done: ${format.formatBytes(totalUp)}</text>`;
+        svg += `<text x="95" y="55" fill="#e0ffe8" font-size="14">Done: ${format.formatBytes(totalUp)}</text>`;
         
         svg += `<circle cx="80" cy="80" r="8" fill="${colorDown}"/>`;
-        svg += `<text x="95" y="85" fill="#ffffff" font-size="14">Received: ${format.formatBytes(totalDown)}</text>`;
+        svg += `<text x="95" y="85" fill="#e0ffe8" font-size="14">Received: ${format.formatBytes(totalDown)}</text>`;
 
-        svg += `<text x="${centerX}" y="20" fill="#ffffff" text-anchor="middle" 
+        svg += `<text x="${centerX}" y="20" fill="#e0ffe8" text-anchor="middle" 
                 font-size="20" font-weight="bold">Audit Statistics</text>`;
 
         svg += '</svg>';
@@ -243,7 +243,7 @@ export class Graphs {
         
         const path = `M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z`;
         
-        return `<path d="${path}" fill="${color}" opacity="0.9" stroke="#1a1a2e" stroke-width="2">
+        return `<path d="${path}" fill="${color}" opacity="0.9" stroke="#0c0518" stroke-width="2">
                     <title>${title}</title>
                 </path>`;
     }
